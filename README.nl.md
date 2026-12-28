@@ -1,6 +1,6 @@
 # Schermcamera
 
-> **Testversie, alleen om te meten.** Dit is Schermcamera 0.8.0 uit
+> **Testversie, alleen om te meten.** Dit is Schermcamera 0.9.0 uit
 > [MaxGramser/tessera-plugins](https://github.com/MaxGramser/tessera-plugins) met één wijziging: een ruimer witfilter
 > voor de camera van de M5Stack Tab5. Het camerabeeld kan een kleurzweem hebben. Gebruik voor elke dag de gewone
 > Schermcamera van Tessera's pagina Plugins. Wat er anders is: [TEST-VERSION.md](TEST-VERSION.md).
@@ -73,6 +73,19 @@ Hiervoor wordt geen beeld gemaakt of verstuurd: alleen de twee waarden verlaten 
 rechterbovenhoek is een ring zolang het draait, en dicht zodra iemand kijkt. Zolang niemand kijkt maakt de camera 5
 beelden per seconde, genoeg voor allebei, en hij gaat meteen terug naar volle snelheid voor de video of een foto. Met
 **Beweging wekt het scherm** aan (eerst uit) wekt iemand die voor het scherm beweegt het scherm, zoals een aanraking.
+
+## Automatische helderheid
+
+Uit tot je kiest wanneer de helderheid van het scherm het licht in de kamer volgt: **In screensaver** (in stand-by),
+**When awake** (als het wakker is) of **Always** (altijd). Bij daglicht heeft het scherm de helderheid die je instelt; hoe
+donkerder de kamer, hoe verder het dimt, tot een vijfde ervan. Een lamp telt binnen een paar seconden mee, iemand die
+langsloopt nauwelijks.
+
+Wat je instelt blijft van jou: de helderheid en de stand-by-helderheid zijn het maximum, een stand-by op 0 blijft donker,
+en 's nachts telt de nachthelderheid zoals je die hebt gezet. Stand-by is nooit feller dan het wakkere scherm. Het meet
+met het lichtniveau hierboven, dus het zet **Lichtniveau en beweging** aan, en als je dat uitzet gaat dit mee uit. De
+camera blijft dan aan, met zijn ring in de hoek, en er gaat geen beeld voor van het scherm af. Wat als donker en licht
+telt is gemeten op de Guition 10.1-inch; een andere camera dimt misschien iets eerder of later.
 
 ## Privacy
 

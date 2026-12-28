@@ -1,9 +1,9 @@
 # Test version, for measuring only
 
-Screen camera 0.8.0 (MaxGramser/tessera-plugins at eef0d40, GPL-3.0-only), changed on 2026-12-28. One file differs:
+Screen camera 0.9.0 (MaxGramser/tessera-plugins at 062ce6a, GPL-3.0-only), changed on 2026-12-28. One file differs:
 `components/esp_video_camera/cfg/sc202cs.json`, the white filter of the SC202CS (M5Stack Tab5, reTerminal D1001).
 
-| Limit | 0.8.0 | Test |
+| Limit | 0.9.0 | Test |
 |---|---|---|
 | Red against green | 0.573 to 0.9096 | 0.40 to 1.10 |
 | Blue against green | 0.5368 to 0.9634 | 0.30 to 0.9634 |

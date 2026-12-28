@@ -1,5 +1,12 @@
 # Wijzigingen
 
+## 0.9.0 - 2026-12-27
+- **De helderheid van het scherm kan het licht in de kamer volgen.** Nieuwe instelling **Automatische helderheid**, op
+  het scherm, in Tessera en in Home Assistant: In screensaver, When awake of Always, en Off om mee te beginnen. In een
+  donkere kamer dimt het scherm, bij daglicht heeft het de helderheid die je instelt, en die blijft het maximum. De
+  nachthelderheid blijft zoals je die hebt gezet, en een stand-by op 0 blijft donker. Het zet lichtniveau en beweging
+  mee aan, want dat meet het licht. Het vraagt een scherm met plugin-API 0.37.
+
 ## 0.8.0 - 2026-12-26
 - **Beweging werkt weer bij gewoon en weinig licht.** Hoe donkerder de kamer, hoe meer er in het beeld moest veranderen
   voordat het als beweging telde. Wie langsliep werd daardoor vaak niet gezien, een zaklamp wel. Nu is bij elk licht

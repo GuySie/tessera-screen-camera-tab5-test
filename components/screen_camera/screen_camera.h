@@ -8,6 +8,7 @@
 #include "esphome/components/camera/camera.h"
 #include "esphome/components/esp_video_camera/esp_video_camera.h"
 #include "esphome/components/smart_display/plugin_api.h"
+#include "auto_brightness.h"
 #include "frame_hub.h"
 #include "motion.h"
 #ifdef USE_SENSOR
@@ -70,6 +71,8 @@ class ScreenCamera : public Component,
   void set_sensitivity(int index) {
     if (index >= 0 && index <= 2) sensitivity_.store(static_cast<Sensitivity>(index));
   }
+  // When the screen's brightness follows the room's light (the setting "Camera auto brightness", Off by default).
+  void set_auto_brightness(int index);
   // The screen is mounted the other way round (the setting "Camera upside down", off by default): the picture turns
   // half way on top of the core's answer (picture_turn.h), at the next second.
   void set_upside_down(bool on) { upside_down_ = on; }
@@ -82,6 +85,7 @@ class ScreenCamera : public Component,
 #ifdef USE_SELECT
   void set_field_select(select::Select *s) { field_select_ = s; }
   void set_sensitivity_select(select::Select *s) { sensitivity_select_ = s; }
+  void set_auto_brightness_select(select::Select *s) { auto_brightness_select_ = s; }
 #endif
   // The settings' own entities (plugin.yaml), for the rows on the screen's settings page (settings).
 #ifdef USE_SWITCH
@@ -118,6 +122,8 @@ class ScreenCamera : public Component,
   void apply_sensing_();
   void publish_sensing_();
   void show_dot_();
+  void follow_room_();
+  void light_glass_();
   esp_video_camera::ESPVideoCamera *video_() const { return camera_; }
 
   esp_video_camera::ESPVideoCamera *camera_{};
@@ -135,7 +141,7 @@ class ScreenCamera : public Component,
   bool wake_on_motion_{false};
   bool upside_down_{false};
 #ifdef USE_SELECT
-  select::Select *field_select_{}, *sensitivity_select_{};
+  select::Select *field_select_{}, *sensitivity_select_{}, *auto_brightness_select_{};
 #endif
 #ifdef USE_SWITCH
   switch_::Switch *sensing_switch_{}, *wake_switch_{}, *upside_down_switch_{};
@@ -143,6 +149,8 @@ class ScreenCamera : public Component,
 #ifdef USE_NUMBER
   number::Number *time_out_number_{};
 #endif
+  AutoBrightness auto_brightness_{AutoBrightness::OFF};
+  RoomBrightness room_;  // on the main loop, once a second
   uint32_t seen_turns_{0};  // the camera's task: the hub's turns its motion grid was made after
   uint32_t woken_for_{0};      // the motion sample the screen was last woken for
   uint32_t last_wake_ms_{0};

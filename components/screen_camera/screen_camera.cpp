@@ -89,15 +89,40 @@ void ScreenCamera::apply_sensing_() {
   }
   sensing_on_ = on;
   show_dot_();
+  // A new start measures afresh, and without measuring the brightness is as set.
+  lux_x10_.store(UINT32_MAX);
+  room_.reset();
+  light_glass_();
 #ifdef USE_SENSOR
   // Off: the light level reads unknown in Home Assistant, not the last value it had.
   if (!on && illuminance_ != nullptr) {
     illuminance_->publish_state(NAN);
     published_lux_x10_ = UINT32_MAX;
-    lux_x10_.store(UINT32_MAX);
   }
 #endif
   publish_sensing_();
+}
+
+void ScreenCamera::set_auto_brightness(int index) {
+  if (index < 0 || index > 3) return;
+  auto_brightness_ = static_cast<AutoBrightness>(index);
+  if (set_up_) light_glass_();
+}
+
+// Once a second: the room's light level into the brightness, while the setting asks for it and the camera measures.
+void ScreenCamera::follow_room_() {
+  if (auto_brightness_ == AutoBrightness::OFF || !sensing_on_) return;
+  const uint32_t lux_x10 = lux_x10_.load();
+  if (lux_x10 != UINT32_MAX && room_.sample(lux_x10 / 10.0f)) light_glass_();
+}
+
+// The part of the set brightness the glass gives, for a lit screen and for standby, each as the setting says. The core
+// takes the same answer twice for nothing.
+void ScreenCamera::light_glass_() {
+  const int part = room_.part();
+  const int awake = dims_awake(auto_brightness_) ? part : 100, standby = dims_standby(auto_brightness_) ? part : 100;
+  ESP_LOGD(TAG, "Brightness for the room: %d %% awake, %d %% in standby", awake, standby);
+  tessera::backlight(this, awake, standby);
 }
 
 void ScreenCamera::set_video_watched(bool watched) {
@@ -247,6 +272,7 @@ void ScreenCamera::on_interval(uint32_t now_ms) {
   // The sensor's rate as the consumers and Home Assistant want it now (slower once nobody needed full speed a while).
   frames_.tick(now_ms);
   publish_sensing_();
+  follow_room_();
   // The camera went back to Sharp by itself (no such mode, or no frame in it): the setting says so.
   if (camera_ != nullptr && camera_->take_field_fallback()) {
 #ifdef USE_SELECT
@@ -271,6 +297,13 @@ bool ScreenCamera::settings(tessera::SettingsPage &page) {
     select::Select *s = sensitivity_select_;
     page.choice(text("sensitivity"), {text("sensitivity_low"), text("sensitivity_normal"), text("sensitivity_high")},
                 [s] { return (int) s->active_index().value_or(1); }, [s](int index) { s->make_call().set_index(index).perform(); });
+  }
+#endif
+#ifdef USE_SELECT
+  if (auto_brightness_select_ != nullptr) {
+    select::Select *s = auto_brightness_select_;
+    page.choice(text("auto"), {text("auto_off"), text("auto_standby"), text("auto_awake"), text("auto_always")},
+                [s] { return (int) s->active_index().value_or(0); }, [s](int index) { s->make_call().set_index(index).perform(); });
   }
 #endif
 #ifdef USE_NUMBER

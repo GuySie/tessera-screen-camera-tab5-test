@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0 - 2026-12-27
+- **The screen's brightness can follow the light in the room.** New setting **Auto brightness**, on the screen, in
+  Tessera and in Home Assistant: In screensaver, When awake or Always, and Off to start with. In a dark room the screen
+  dims, in daylight it has the brightness you set, which stays the most it gives. The night brightness stays as you set
+  it, and a standby at 0 stays dark. It turns light level and motion on as well, because that is what measures the
+  light. It needs a screen with the plugin API 0.37.
+
 ## 0.8.0 - 2026-12-26
 - **Motion works in ordinary and dim light again.** The darker the room, the more had to change in the picture before it
   counted as motion, so someone walking past was often not noticed, and a flashlight was. Now the same small change is

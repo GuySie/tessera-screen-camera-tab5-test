@@ -1,6 +1,6 @@
 # Screen camera
 
-> **Test version, for measuring only.** This is Screen camera 0.8.0 from
+> **Test version, for measuring only.** This is Screen camera 0.9.0 from
 > [MaxGramser/tessera-plugins](https://github.com/MaxGramser/tessera-plugins) with one change: a wider white filter for
 > the camera of the M5Stack Tab5. The camera's picture can have a colour cast. For everyday use, take the ordinary
 > Screen camera from Tessera's Plugins page. What changed: [TEST-VERSION.md](TEST-VERSION.md).
@@ -69,6 +69,18 @@ No picture is encoded or sent for them: only the two values leave the screen. Th
 while it runs, and solid once someone watches. While nobody watches, the camera makes 5 pictures a second, enough for
 both, and goes back to full speed at once for the video or a picture. With **Motion wakes the screen** on (off to start
 with), someone moving in front of the screen wakes it, as a touch does.
+
+## Auto brightness
+
+Off until you choose when the screen's brightness should follow the light in the room: **In screensaver** (in standby),
+**When awake**, or **Always**. In daylight the screen has the brightness you set; the darker the room, the dimmer it
+gets, down to a fifth of it. A lamp counts within a few seconds, someone who walks past hardly at all.
+
+What you set stays yours: **Brightness** and **Standby brightness** are the most the screen gives, a standby brightness of
+0 stays dark, and at night the **Night brightness** counts as you set it. Standby is never brighter than the awake screen.
+It measures with the light level above, so it turns **Light level and motion** on, and turning that off turns it off too.
+The camera then stays on, with its ring in the corner, and no picture leaves the screen for it. How much light counts as
+dark or bright was measured on the Guition 10.1-inch; another camera may dim a little earlier or later.
 
 ## Privacy
 
