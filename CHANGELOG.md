@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.100 - 2026-12-28
+- **Test version, for measuring only.** Screen camera 0.9.0 with a wider white filter for the M5Stack Tab5. The high
+  number only tells it from the official versions.
+
 ## 0.9.0 - 2026-12-27
 - **The screen's brightness can follow the light in the room.** New setting **Auto brightness**, on the screen, in
   Tessera and in Home Assistant: In screensaver, When awake or Always, and Off to start with. In a dark room the screen

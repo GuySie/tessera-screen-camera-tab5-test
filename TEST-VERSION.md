@@ -1,6 +1,7 @@
 # Test version, for measuring only
 
-Screen camera 0.9.0 (MaxGramser/tessera-plugins at 062ce6a, GPL-3.0-only), changed on 2026-12-28. One file differs:
+Screen camera 0.9.0 (MaxGramser/tessera-plugins at 062ce6a, GPL-3.0-only), changed on 2026-12-28. Its version number is
+0.9.100, to tell it from the official ones. One file of code differs:
 `components/esp_video_camera/cfg/sc202cs.json`, the white filter of the SC202CS (M5Stack Tab5, reTerminal D1001).
 
 | Limit | 0.9.0 | Test |

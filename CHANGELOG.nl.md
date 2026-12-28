@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.9.100 - 2026-12-28
+- **Testversie, alleen om te meten.** Schermcamera 0.9.0 met een ruimer witfilter voor de M5Stack Tab5. Het hoge
+  nummer is er alleen om hem van de officiële versies te onderscheiden.
+
 ## 0.9.0 - 2026-12-27
 - **De helderheid van het scherm kan het licht in de kamer volgen.** Nieuwe instelling **Automatische helderheid**, op
   het scherm, in Tessera en in Home Assistant: In screensaver, When awake of Always, en Off om mee te beginnen. In een
