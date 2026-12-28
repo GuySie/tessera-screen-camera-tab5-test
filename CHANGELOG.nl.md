@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.9.101 - 2026-12-28
+- **Testversie.** Een krapper witfilter voor de M5Stack Tab5 dan in 0.9.100, rond het wit dat is gemeten onder lampen
+  van 2200 tot 6500 K, zodat minder gekleurde vlakken als wit meetellen.
+
 ## 0.9.100 - 2026-12-28
 - **Testversie, alleen om te meten.** Schermcamera 0.9.0 met een ruimer witfilter voor de M5Stack Tab5. Het hoge
   nummer is er alleen om hem van de officiële versies te onderscheiden.

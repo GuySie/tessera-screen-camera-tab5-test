@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.101 - 2026-12-28
+- **Test version.** A tighter white filter for the M5Stack Tab5 than 0.9.100, around the white that was measured under
+  lamps from 2200 to 6500 K, so that fewer coloured surfaces count as white.
+
 ## 0.9.100 - 2026-12-28
 - **Test version, for measuring only.** Screen camera 0.9.0 with a wider white filter for the M5Stack Tab5. The high
   number only tells it from the official versions.
